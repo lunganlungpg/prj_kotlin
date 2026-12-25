@@ -1,0 +1,7 @@
+plot,variety,nitrogen,yield
+1,A,0,2.0
+2,B,0,1.5
+3,A,60,3.5
+4,B,60,NA
+5,A,120,4.0
+6,B,120,3.5

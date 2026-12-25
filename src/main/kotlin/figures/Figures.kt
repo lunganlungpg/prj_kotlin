@@ -2,12 +2,12 @@ package figures
 
 import java.io.File
 import java.util.Locale
-import lesson11.Formula
-import lesson11.X
-import lesson11.derivative
-import lesson11.invoke
-import lesson11.plus
-import lesson11.times
+import lesson18.Formula
+import lesson18.X
+import lesson18.derivative
+import lesson18.invoke
+import lesson18.plus
+import lesson18.times
 
 private const val INK = "#191919"
 private const val MUTED = "#5f5f5f"
@@ -40,7 +40,7 @@ $body</svg>
 """
 }
 
-/** Lesson 8: which calls a list and a sequence make for map, filter, take(3) on 1..20. */
+/** Lesson 11: which calls a list and a sequence make for map, filter, take(3) on 1..20. */
 fun listOrSequence(): String {
     val svg = Svg(860, 330, "A list makes 40 calls and a sequence 12 calls for the same result")
     val cell = 32.0
@@ -74,7 +74,7 @@ fun listOrSequence(): String {
     return svg.toString()
 }
 
-/** Lesson 11: Newton's method settling on a root, and jumping between two points for ever. */
+/** Lesson 18: Newton's method settling on a root, and jumping between two points for ever. */
 fun newtonSteps(): String {
     val svg = Svg(860, 380, "Newton's method settles for x squared minus 2 and cycles for x cubed minus 2x plus 2")
 

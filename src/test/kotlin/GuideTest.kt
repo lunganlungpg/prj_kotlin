@@ -1,44 +1,46 @@
-import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.PrintStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import site.fill
+import site.lessonFolder
+import site.printedBy
+import site.sourceOf
+import site.titles
 
-/** Keeps docs/guide.md honest: its programs are the lesson files, and its outputs are what they print. */
+/** Keeps the guide and the practice page honest: they show the real programs and what these print. */
 class GuideTest {
-    private val blocks = Regex("```kotlin\\n(.*?)\\n```\\n\\n```text\\n(.*?)\\n```", RegexOption.DOT_MATCHES_ALL)
-        .findAll(File("docs/guide.md").readText().replace("\r\n", "\n"))
-        .map { it.groupValues[1] to it.groupValues[2] }
-        .toList()
-
-    private fun sourceOf(number: Int): String {
-        val folder = File("src/main/kotlin/lesson" + number.toString().padStart(2, '0'))
-        val text = folder.listFiles()!!.single().readText().replace("\r\n", "\n")
-        return text.substringAfter("\n").trim()
-    }
-
-    private fun printedBy(lesson: () -> Unit): String {
-        val before = System.out
-        val buffer = ByteArrayOutputStream()
-        System.setOut(PrintStream(buffer, true, "UTF-8"))
-        try {
-            lesson()
-        } finally {
-            System.setOut(before)
-        }
-        return buffer.toString("UTF-8").replace("\r\n", "\n").lines().joinToString("\n") { it.trimEnd() }.trim()
-    }
+    private fun text(path: String) = File(path).readText().replace("\r\n", "\n")
+    private val guide = text("docs/guide.md")
+    private val block = "```kotlin\\n((?:(?!```)[\\s\\S])*)\\n```"
+    private val programs = Regex("$block\\n\\n<details>\\n<summary>[^\\n]*</summary>\\n\\n```text\\n([\\s\\S]*?)\\n```")
+        .findAll(guide).map { it.groupValues[1] to it.groupValues[2] }.toList()
 
     @Test
     fun `every program in the guide is the lesson file`() {
-        assertEquals(lessons.size, blocks.size)
-        blocks.forEachIndexed { i, (program, _) -> assertEquals(sourceOf(i + 1), program, "lesson ${i + 1}") }
+        assertEquals(lessons.size, programs.size)
+        programs.forEachIndexed { i, (program, _) -> assertEquals(sourceOf(lessonFolder(i + 1)), program, "lesson ${i + 1}") }
     }
 
     @Test
     fun `every output in the guide is what the lesson prints`() {
-        blocks.forEachIndexed { i, (_, output) ->
+        programs.forEachIndexed { i, (_, output) ->
             assertEquals(printedBy(lessons.getValue(i + 1)), output, "lesson ${i + 1}")
         }
+    }
+
+    @Test
+    fun `the parts of the app in the guide are in the app`() {
+        val app = text("android/app/src/main/kotlin/readings/Entry.kt") + text("android/app/src/main/kotlin/readings/MainActivity.kt")
+        val parts = Regex(block).findAll(guide.substringAfter("## 19.")).map { it.groupValues[1] }.toList()
+        assertEquals(2, parts.size)
+        for (part in parts) assertTrue(part in app, "not in the app:\n$part")
+    }
+
+    @Test
+    fun `the practice page is up to date`() {
+        assertEquals(lessons.size, titles.size)
+        val page = text("docs/practice.html")
+        assertTrue(fill(page) == page, "run ./gradlew site")
     }
 }

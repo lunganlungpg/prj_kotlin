@@ -1,7 +1,6 @@
 name: tests
 on:
   push:
-    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -20,5 +19,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build
       - run: ./gradlew -q run
-      - name: Figures are up to date
-        run: ./gradlew -q figures && git diff --exit-code figures
+      - name: The unsolved exercises must fail their checks
+        run: |
+          if ./gradlew practice --continue > practice.txt 2>&1; then cat practice.txt; exit 1; fi
+          grep "31 tests completed, 31 failed" practice.txt || { cat practice.txt; exit 1; }
+      - name: Figures and practice page are up to date
+        run: ./gradlew -q figures site && git diff --exit-code figures docs

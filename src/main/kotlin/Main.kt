@@ -11,6 +11,13 @@ val lessons: Map<Int, () -> Unit> = mapOf(
     9 to { lesson09.main() },
     10 to { lesson10.main() },
     11 to { lesson11.main() },
+    12 to { lesson12.main() },
+    13 to { lesson13.main() },
+    14 to { lesson14.main() },
+    15 to { lesson15.main() },
+    16 to { lesson16.main() },
+    17 to { lesson17.main() },
+    18 to { lesson18.main() },
 )
 
 fun main(args: Array<String>) {

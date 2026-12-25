@@ -33,7 +33,7 @@ ol.it{margin:0;padding-left:1.6em;font-variant-numeric:tabular-nums}
 <body><main>
 <h1>Kotlin, step by step</h1>
 <p>Kotlin is a programming language used for Android apps, servers and more. Its compiler catches many mistakes before a program runs. Four of its ideas are easier to see than to read about: try them below.</p>
-<nav><a href="#null">Null safety</a><a href="#seq">Lists and sequences</a><a href="#co">Coroutines</a><a href="#newton">Newton's method</a><a href="https://github.com/lunganlungpg/prj_kotlin/blob/main/docs/guide.md">Full guide</a><a href="https://github.com/lunganlungpg/prj_kotlin">Code</a><a href="https://play.kotlinlang.org/">Kotlin Playground</a></nav>
+<nav><a href="#null">Null safety</a><a href="#seq">Lists and sequences</a><a href="#co">Coroutines</a><a href="#newton">Newton's method</a><a href="practice.html"><b>Practise</b></a><a href="https://github.com/lunganlungpg/prj_kotlin/blob/main/docs/guide.md">Full guide</a><a href="https://github.com/lunganlungpg/prj_kotlin">Code</a><a href="https://play.kotlinlang.org/">Kotlin Playground</a></nav>
 
 <section id="null"><h2>1. Null safety</h2>
 <p><code>null</code> means "no value". A type that allows it ends in <code>?</code>, and the compiler makes you handle that case. Choose a type, a value and a way to ask for the length.</p>
@@ -64,7 +64,7 @@ ol.it{margin:0;padding-left:1.6em;font-variant-numeric:tabular-nums}
 <p class="note">Times leave out the small cost of starting coroutines. The gain comes from waiting at the same time; heavy computation needs several threads as well.</p></div></section>
 
 <section id="newton"><h2>4. Newton's method</h2>
-<p>The last lesson builds a small program that differentiates a formula and looks for its root by following tangents. Move the starting point: some starts settle quickly, others never do. That is why the Kotlin function returns <code>List&lt;Double&gt;?</code>.</p>
+<p>Lesson 18 builds a small program that differentiates a formula and looks for its root by following tangents. Move the starting point: some starts settle quickly, others never do. That is why the Kotlin function returns <code>List&lt;Double&gt;?</code>.</p>
 <div class="demo"><div class="c">
 <label>Formula<select id="w-f"><option value="0">x² − 2</option><option value="1">x³ − 2x + 2</option><option value="2">x³ − x</option></select></label>
 <label>Start <output id="w-x-o"></output><input id="w-x" type="range" min="-3" max="3" step="0.05" value="3"></label>

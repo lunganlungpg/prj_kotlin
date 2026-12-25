@@ -2,11 +2,11 @@
 
 [![tests](https://github.com/lunganlungpg/prj_kotlin/actions/workflows/tests.yml/badge.svg)](https://github.com/lunganlungpg/prj_kotlin/actions/workflows/tests.yml)
 
-Kotlin in eleven short lessons, from the first `val` to a small program that differentiates formulas and finds their roots. Each lesson is one complete program with its output, notes and an exercise. No Kotlin or Java is assumed, only a little programming in any language.
+Kotlin for people who work with data and formulas: 18 short lessons, from the first `val` to field data, least squares, simulation and Newton's method, and a small Android app at the end. You predict each program, run it, change it, and then write your own, with checks that tell you whether it is right. No Kotlin or Java is assumed, only a little programming in any language.
 
 ![For the same three results, a list makes 40 calls and a sequence makes 12](figures/list_or_sequence.svg)
 
-*From lesson 8: the first three even squares from 1 to 20. A list finishes each step for all numbers; a sequence stops as soon as it has enough.*
+*From lesson 11: the first three even squares from 1 to 20. A list finishes each step for all numbers; a sequence stops as soon as it has enough.*
 
 ## A first look
 
@@ -26,25 +26,19 @@ fun main() {
 
 The `?` in `Double?` says that a value may be missing. Without it, the compiler would not accept `null`.
 
-## Read
+## Learn
 
 - **[Guide](docs/guide.md)**: all lessons, with a table for people coming from Python or R
-- **[Interactive page](docs/index.html)**: null safety, sequences, coroutines and Newton's method to try out (download the file and open it in a browser)
-- **[Solutions](src/main/kotlin/exercises/Solutions.kt)** to the exercises
+- **[Exercises](exercises/start)**: one for each lesson, with checks and [solutions](exercises/solutions)
+- **Pages to try things out**: [practise](docs/practice.html) (predict, run, put lines in order) and [four ideas to see](docs/index.html). Download a file and open it in a browser.
+- **[Android app](android)**: a small app that uses the statistics from lesson 7
 
-| lesson | topic | program |
-| --- | --- | --- |
-| 1 | values and types | [`Values.kt`](src/main/kotlin/lesson01/Values.kt) |
-| 2 | functions, lambdas, extensions | [`Functions.kt`](src/main/kotlin/lesson02/Functions.kt) |
-| 3 | `if`, `when`, loops | [`ControlFlow.kt`](src/main/kotlin/lesson03/ControlFlow.kt) |
-| 4 | null safety | [`NullSafety.kt`](src/main/kotlin/lesson04/NullSafety.kt) |
-| 5 | classes and operators | [`Classes.kt`](src/main/kotlin/lesson05/Classes.kt) |
-| 6 | sealed types: roots of a quadratic | [`SealedTypes.kt`](src/main/kotlin/lesson06/SealedTypes.kt) |
-| 7 | collections: a small field trial | [`Collections.kt`](src/main/kotlin/lesson07/Collections.kt) |
-| 8 | sequences | [`Sequences.kt`](src/main/kotlin/lesson08/Sequences.kt) |
-| 9 | generics and errors | [`GenericsAndErrors.kt`](src/main/kotlin/lesson09/GenericsAndErrors.kt) |
-| 10 | coroutines | [`Coroutines.kt`](src/main/kotlin/lesson10/Coroutines.kt) |
-| 11 | Newton's method with exact derivatives | [`Newton.kt`](src/main/kotlin/lesson11/Newton.kt) |
+| part | lessons |
+| --- | --- |
+| Basics | [values](src/main/kotlin/lesson01/Values.kt), [numbers](src/main/kotlin/lesson02/Numbers.kt), [functions](src/main/kotlin/lesson03/Functions.kt), [decisions and loops](src/main/kotlin/lesson04/ControlFlow.kt), [null safety](src/main/kotlin/lesson05/NullSafety.kt) |
+| Your own types | [data classes](src/main/kotlin/lesson06/DataClasses.kt), [classes that remember](src/main/kotlin/lesson07/State.kt), [sealed types](src/main/kotlin/lesson08/SealedTypes.kt) |
+| Working with many values | [lambdas](src/main/kotlin/lesson09/Lambdas.kt), [collections](src/main/kotlin/lesson10/Collections.kt), [sequences](src/main/kotlin/lesson11/Sequences.kt), [generics](src/main/kotlin/lesson12/Generics.kt), [errors](src/main/kotlin/lesson13/Errors.kt), [coroutines](src/main/kotlin/lesson14/Coroutines.kt) |
+| Kotlin for science | [field data](src/main/kotlin/lesson15/FieldData.kt), [least squares](src/main/kotlin/lesson16/LeastSquares.kt), [simulation](src/main/kotlin/lesson17/Simulation.kt), [Newton's method](src/main/kotlin/lesson18/Newton.kt), [an Android app](android) |
 
 ## Run
 
@@ -57,15 +51,22 @@ git clone https://github.com/lunganlungpg/prj_kotlin.git
 cd prj_kotlin
 ./gradlew -q run               # all lessons
 ./gradlew -q run --args="7"    # one lesson
-./gradlew test
-./gradlew figures              # draw the figures again
+./gradlew practice --tests "*Lesson01*"    # check your answer to exercise 1
 ```
 
 On Windows, write `gradlew` in place of `./gradlew`. To edit the programs, open the folder in IntelliJ IDEA or Android Studio.
 
-The tests compare every program and output in the guide with the code, so the two cannot drift apart. They also check properties: the roots of a quadratic have the right sum and product, a derivative agrees with a finite difference, and running statistics match the textbook formulas.
+## Change the repository
 
-Versions: Kotlin 2.5.0, kotlinx.coroutines 1.11.0, Gradle 9.8.1. All data are invented.
+| after changing | run |
+| --- | --- |
+| a lesson or a puzzle | `./gradlew site`, and copy the program and its output into the guide |
+| a figure | `./gradlew figures` |
+| anything | `./gradlew build` |
+
+The build compares every program and output in the guide and on the practice page with the code, so they cannot drift apart. It checks all solutions, and properties such as these: least-squares residuals are at right angles to every column, the roots of a quadratic have the right sum and product, and a derivative agrees with a finite difference.
+
+Versions: Kotlin 2.5.0, kotlinx.coroutines 1.11.0, Gradle 9.8.1. The Android app uses Kotlin 2.4.21, Android Gradle plugin 9.1.1 and Gradle 9.3.1. All data are invented.
 
 ## Citation and licence
 
