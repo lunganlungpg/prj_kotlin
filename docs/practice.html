@@ -40,7 +40,7 @@ label.w{max-width:none;flex:1 1 100%}
 </head>
 <body><main>
 <h1>Practise Kotlin</h1>
-<p>Reading a program is easier than predicting it, and predicting it teaches more. Decide what each program prints before you look, then change it and run it. Below that are programs whose lines are out of order.</p>
+<p>Decide what each program prints before you look, then change it and run it. Below that are programs whose lines are out of order.</p>
 <nav><a href="#predict">Predict and run</a><a href="#order">Put in order</a><a href="index.html">Four ideas to see</a><a href="https://github.com/lunganlungpg/prj_kotlin/blob/main/docs/guide.md">Full guide</a><a href="https://github.com/lunganlungpg/prj_kotlin">Code</a></nav>
 
 <section id="predict"><h2>1. Predict, then run</h2>
@@ -120,7 +120,7 @@ $("r-run").onclick=async()=>{
     await loadEditor();if(wanted!==lesson())return;
     const code=el("code",wanted.code);$("r-live").replaceChildren(code);$("r-live").hidden=false;
     await KotlinPlayground(code);if(wanted!==lesson())return;
-    $("r-c").hidden=true;$("r-m").textContent="Press the green arrow to run. Change something, predict what will happen, and run it again.";
+    $("r-c").hidden=true;$("r-m").textContent="Press the green arrow to run. Change something, predict what will happen, and run it again. No arrow? Then JetBrains' server cannot be reached: copy the program to play.kotlinlang.org.";
   }catch(e){if(wanted!==lesson())return;$("r-live").hidden=true;$("r-run").disabled=false;$("r-m").textContent="The editor could not be loaded. Copy the program and paste it at play.kotlinlang.org.";}
 };
 
@@ -133,7 +133,7 @@ function start(){
   const p=puzzle();do left=shuffled([...p.lines,p.wrong]);while(left.slice(0,p.lines.length).join()===p.lines.join());
   mine=[];$("p-g").textContent=p.goal+" It should print: "+p.output.split("\n").join(", ");$("p-f").textContent=p.given.trim();$("p-w").hidden=!p.given.trim();say("","");draw();
 }
-function say(head,text,bad){$("p-r").className="res"+(bad?" bad":"");$("p-r").replaceChildren(el("b",head),el("span",text));}
+function say(head,text,bad){$("p-r").hidden=!head;$("p-r").className="res"+(bad?" bad":"");$("p-r").replaceChildren(el("b",head),el("span",text));}
 function draw(wrongAt=-1){
   const row=(from,to,box)=>box.replaceChildren(...from.map((line,i)=>{const b=el("button",line,box.id==="p-a"&&i===wrongAt?"bad":"");
     b.onclick=()=>{to.push(...from.splice(i,1));say("","");draw();const next=box.children[Math.min(i,box.children.length-1)];if(next)next.focus();};return b;}));
