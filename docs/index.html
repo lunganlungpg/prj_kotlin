@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin, step by step</title>
+<style>
+:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--s1:#257de0;--s2:#d4551a;--s3:#00795f;--onfill:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--s1:#4b9cf2;--s2:#f07a3c;--s3:#10b896;--onfill:#111}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .3em;padding-top:.6em;border-top:1px solid var(--line)}
+p{max-width:46em;margin:.5em 0 1em}a{color:var(--s1)}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+pre{margin:0 0 12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow-x:auto;line-height:1.5;font-size:13px}
+.demo{font:14px/1.45 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.c{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:2px;color:var(--muted);flex:1 1 140px;max-width:230px}
+output{color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:28px;accent-color:var(--s1)}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}button:hover{border-color:var(--s1)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+svg{display:block;width:100%;height:auto}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}
+@media (max-width:600px){svg text{font-size:19px}}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px}.stats b{display:block;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.stats span{color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:13px;margin:.8em 0 0;max-width:none}
+.res{border-left:3px solid var(--s3);padding:4px 12px;min-height:4.4em}.res.bad{border-color:var(--s2)}.res b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}.row i{font-style:normal;width:30px;height:30px;line-height:28px;text-align:center;border:1px solid var(--line);border-radius:3px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row i.on{background:var(--s1);border-color:var(--s1);color:var(--onfill)}.row i.keep{background:var(--s2);border-color:var(--s2);color:var(--onfill)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}.two h3{font-size:15px;margin:0 0 6px}
+.lab{color:var(--muted);font-size:13px}
+ol.it{margin:0;padding-left:1.6em;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body><main>
+<h1>Kotlin, step by step</h1>
+<p>Kotlin is a programming language used for Android apps, servers and more. Its compiler catches many mistakes before a program runs. Four of its ideas are easier to see than to read about: try them below.</p>
+<nav><a href="#null">Null safety</a><a href="#seq">Lists and sequences</a><a href="#co">Coroutines</a><a href="#newton">Newton's method</a><a href="https://github.com/lunganlungpg/prj_kotlin/blob/main/docs/guide.md">Full guide</a><a href="https://github.com/lunganlungpg/prj_kotlin">Code</a><a href="https://play.kotlinlang.org/">Kotlin Playground</a></nav>
+
+<section id="null"><h2>1. Null safety</h2>
+<p><code>null</code> means "no value". A type that allows it ends in <code>?</code>, and the compiler makes you handle that case. Choose a type, a value and a way to ask for the length.</p>
+<div class="demo"><div class="c">
+<label>Type of note<select id="n-t"><option value="?">String?</option><option value="">String</option></select></label>
+<label>Value of note<select id="n-v"><option>"rain"</option><option selected>null</option></select></label>
+<label>Expression<select id="n-e"><option>note.length</option><option>note?.length</option><option>note?.length ?: 0</option><option>note!!.length</option></select></label></div>
+<pre id="n-c"></pre><div class="res" id="n-r" aria-live="polite"></div></div></section>
+
+<section id="seq"><h2>2. Lists and sequences</h2>
+<p>Both programs square the numbers, keep the even squares and take the first few. A list finishes each step for all numbers first. A sequence takes one number through all the steps, and stops when it has enough.</p>
+<div class="demo"><div class="c">
+<label>Numbers from 1 to <output id="s-n-o"></output><input id="s-n" type="range" min="4" max="30" value="20"></label>
+<label>Take <output id="s-k-o"></output><input id="s-k" type="range" min="1" max="10" value="3"></label>
+<button id="s-play">Play</button><button id="s-step">One call</button><button id="s-end">To the end</button></div>
+<pre id="s-c"></pre>
+<div class="two"><div><h3>List</h3><div id="s-l"></div></div><div><h3>Sequence</h3><div id="s-q"></div></div></div>
+<p class="note">Blue: called. Orange: called and kept. In a sequence, a number that fails the filter is dropped at once. Ask for more even numbers than there are, and the two make the same number of calls.</p></div></section>
+
+<section id="co"><h2>3. Coroutines</h2>
+<p>A coroutine can pause while it waits, so other work goes on. Set how long each sensor takes to answer, and compare asking one after another with asking all at once.</p>
+<div class="demo"><div class="c">
+<label>Soil <output id="c-0-o"></output><input id="c-0" type="range" min="50" max="1000" step="50" value="300"></label>
+<label>Air <output id="c-1-o"></output><input id="c-1" type="range" min="50" max="1000" step="50" value="200"></label>
+<label>Light <output id="c-2-o"></output><input id="c-2" type="range" min="50" max="1000" step="50" value="100"></label></div>
+<div id="c-p"></div>
+<div class="stats"><div><b id="c-a"></b><span>one after another: the sum</span></div><div><b id="c-b"></b><span>with <code>async</code>: the longest</span></div></div>
+<p class="note">Times leave out the small cost of starting coroutines. The gain comes from waiting at the same time; heavy computation needs several threads as well.</p></div></section>
+
+<section id="newton"><h2>4. Newton's method</h2>
+<p>The last lesson builds a small program that differentiates a formula and looks for its root by following tangents. Move the starting point: some starts settle quickly, others never do. That is why the Kotlin function returns <code>List&lt;Double&gt;?</code>.</p>
+<div class="demo"><div class="c">
+<label>Formula<select id="w-f"><option value="0">x² − 2</option><option value="1">x³ − 2x + 2</option><option value="2">x³ − x</option></select></label>
+<label>Start <output id="w-x-o"></output><input id="w-x" type="range" min="-3" max="3" step="0.05" value="3"></label>
+<label>Steps shown <output id="w-s-o"></output><input id="w-s" type="range" min="0" max="12" value="3"></label></div>
+<div id="w-p"></div><div class="res" id="w-r" aria-live="polite"></div>
+<p class="note">Horizontal axis: x. Vertical axis: f(x). The hollow point is the start. For x³ − 2x + 2, start at 0: the method jumps between 0 and 1 for ever.</p></div></section>
+
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+
+/* 1. null safety */
+function nullDemo(){
+  const t=$("n-t").value,v=$("n-v").value,e=$("n-e").value,isNull=v==="null";
+  $("n-c").textContent=`val note: String${t} = ${v}\nprintln(${e})`;
+  let bad=false,head,why;
+  if(isNull&&!t){bad=true;head="Does not compile";why="A String can never be null. Only String? can.";}
+  else if(e==="note.length"&&t){bad=true;head="Does not compile";why="The type String? allows null, so the compiler refuses note.length, whatever the value is now.";}
+  else if(e==="note!!.length"&&isNull){bad=true;head="Stops with a NullPointerException";why="!! tells the compiler to trust you. Here the trust was wrong.";}
+  else if(isNull){head=e.includes("?:")?"Prints 0":"Prints null";why=e.includes("?:")?"?: supplies a value to use in place of null.":"?. skips the call and gives null.";}
+  else{head="Prints 4";
+    why=!t&&e!=="note.length"?"This works, but the compiler warns that the check is not needed: a String is never null.":
+      "note has a value, so its length is used.";}
+  $("n-r").className="res"+(bad?" bad":"");$("n-r").innerHTML="<b></b><span></span>";
+  $("n-r").firstChild.textContent=head;$("n-r").lastChild.textContent=why;
+}
+["n-t","n-v","n-e"].forEach(i=>$(i).onchange=nullDemo);nullDemo();
+
+/* 2. list or sequence: each call is [step, number, kept] */
+let calls={},at=0,timer=null;
+function trace(n,k){
+  const even=i=>i*i%2===0,l=[],q=[];
+  for(let i=1;i<=n;i++)l.push([0,i,false]);
+  let kept=0;for(let i=1;i<=n;i++)l.push([1,i,even(i)&&kept++<k]);
+  kept=0;for(let i=1;i<=n&&kept<k;i++){q.push([0,i,false]);q.push([1,i,even(i)]);if(even(i))kept++;}
+  return{l,q};
+}
+function seqDraw(){
+  const n=+$("s-n").value;
+  for(const[key,box]of[["l","s-l"],["q","s-q"]]){
+    const seen=calls[key].slice(0,at),state=[{},{}];
+    for(const[s,i,keep]of seen)state[s][i]=keep?"on keep":"on";
+    const row=s=>`<div class="row">${Array.from({length:n},(_,i)=>`<i class="${state[s][i+1]||""}">${i+1}</i>`).join("")}</div>`;
+    const done=at>=calls[key].length,res=seen.filter(c=>c[2]).map(c=>c[1]*c[1]);
+    $(box).innerHTML=`<div class="lab">map</div>${row(0)}<div class="lab">filter</div>${row(1)}<div class="stats"><div><b>${seen.length}</b><span>calls${done?", finished":""}</span></div></div><div>Kept: [${res.join(", ")}]</div>`;
+  }
+  $("s-step").disabled=$("s-end").disabled=at>=calls.l.length;
+  $("s-play").textContent=timer?"Pause":at>=calls.l.length?"Play again":"Play";
+}
+function stop(){clearInterval(timer);timer=null;}
+function seqReset(end){
+  stop();const n=+$("s-n").value,k=+$("s-k").value;$("s-n-o").textContent=n;$("s-k-o").textContent=k;
+  $("s-c").textContent=`(1..${n}).toList()  // or .asSequence()\n    .map { it * it }\n    .filter { it % 2 == 0 }\n    .take(${k})`;
+  calls=trace(n,k);at=end?calls.l.length:0;seqDraw();
+}
+$("s-n").oninput=$("s-k").oninput=()=>seqReset(true);
+$("s-step").onclick=()=>{stop();at++;seqDraw();};
+$("s-end").onclick=()=>{stop();at=calls.l.length;seqDraw();};
+$("s-play").onclick=()=>{
+  if(timer){stop();seqDraw();return;}
+  if(at>=calls.l.length)at=0;
+  timer=setInterval(()=>{at++;if(at>=calls.l.length)stop();seqDraw();},180);seqDraw();
+};
+seqReset(true);
+
+/* 3. coroutines */
+function coDraw(){
+  const w=[0,1,2].map(i=>+$("c-"+i).value),names=["soil","air","light"],col=["var(--s1)","var(--s2)","var(--s3)"];
+  w.forEach((v,i)=>$("c-"+i+"-o").textContent=v+" ms");
+  const sum=w[0]+w[1]+w[2],max=Math.max(...w),W=640,L=56,X=t=>L+t/sum*(W-L-24);
+  let s="",t=0;
+  const bar=(i,from,y)=>`<rect x="${X(from)}" y="${y}" width="${X(w[i])-L}" height="18" rx="2" fill="${col[i]}"/><text x="${L-8}" y="${y+13}" text-anchor="end">${names[i]}</text>`;
+  s+=`<text x="0" y="14" style="fill:var(--ink);font-weight:600">One after another</text>`;
+  w.forEach((v,i)=>{s+=bar(i,t,24+i*24);t+=v;});
+  s+=`<text x="0" y="122" style="fill:var(--ink);font-weight:600">Together</text>`;
+  w.forEach((v,i)=>{s+=bar(i,0,132+i*24);});
+  const step=sum>1500?500:sum>600?200:100;
+  for(let k=0;k<=sum;k+=step)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="208" y2="213" stroke="var(--muted)"/><text x="${X(k)}" y="227" text-anchor="middle">${k}</text>`;
+  s+=`<line x1="${L}" x2="${X(sum)}" y1="208" y2="208" stroke="var(--muted)"/><text x="${(L+W-24)/2}" y="244" text-anchor="middle">time (ms)</text>`;
+  $("c-p").innerHTML=`<svg viewBox="0 0 ${W} 250" role="img" aria-label="Timelines: ${sum} ms one after another, ${max} ms together">${s}</svg>`;
+  $("c-a").textContent=sum+" ms";$("c-b").textContent=max+" ms";
+}
+[0,1,2].forEach(i=>$("c-"+i).oninput=coDraw);coDraw();
+
+/* 4. Newton, the same rule for stopping as in Newton.kt */
+const F=[[x=>x*x-2,x=>2*x],[x=>x*x*x-2*x+2,x=>3*x*x-2],[x=>x*x*x-x,x=>3*x*x-1]];
+function newton(f,d,x0){
+  const v=[x0];
+  for(let i=0;i<50;i++){const x=v[v.length-1];if(f(x)===0)return[v,true];const n=x-f(x)/d(x);
+    if(!isFinite(n))return[v,false];v.push(n);if(Math.abs(n-x)<=1e-12*Math.max(1,Math.abs(n)))return[v,true];}
+  return[v,false];
+}
+function newtonDraw(){
+  const[f,d]=F[+$("w-f").value],x0=+(+$("w-x").value).toFixed(2),k=+$("w-s").value,[v,ok]=newton(f,d,x0);
+  $("w-x-o").textContent=x0.toFixed(2);$("w-s-o").textContent=k;
+  const W=640,H=320,X=x=>20+(x+3.2)/6.4*(W-40),Y=y=>10+(8-y)/14*(H-40);
+  let s=`<defs><clipPath id="cl"><rect x="20" y="10" width="${W-40}" height="${H-40}"/></clipPath></defs>`;
+  s+=`<line x1="20" x2="${W-20}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/><line x1="${X(0)}" x2="${X(0)}" y1="10" y2="${H-30}" stroke="var(--line)"/>`;
+  for(let i=-3;i<=3;i++)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="var(--muted)"/><text x="${X(i)}" y="${H-12}" text-anchor="middle">${i}</text>`;
+  for(const y of[-4,4,8])s+=`<text x="${X(0)+5}" y="${Y(y)+(y===8?11:4)}">${y}</text>`;
+  let p="";for(let i=0;i<=256;i++){const x=-3.2+i/40;p+=`${X(x).toFixed(1)},${Y(f(x)).toFixed(1)} `;}
+  s+=`<g clip-path="url(#cl)"><polyline points="${p}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>`;
+  for(let i=0;i<Math.min(k,v.length-1);i++){const a=v[i],b=v[i+1];
+    s+=`<line x1="${X(a)}" x2="${X(a)}" y1="${Y(0)}" y2="${Y(f(a))}" stroke="var(--s2)" stroke-dasharray="3 3"/><line x1="${X(a)}" y1="${Y(f(a))}" x2="${X(b)}" y2="${Y(0)}" stroke="var(--s2)" stroke-width="1.8"/><circle cx="${X(a)}" cy="${Y(f(a))}" r="4" fill="var(--s2)"/>`;}
+  s+=`<circle cx="${X(x0)}" cy="${Y(0)}" r="5" fill="var(--bg)" stroke="var(--s2)" stroke-width="2"/></g>`;
+  $("w-p").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curve with the tangents that Newton's method follows">${s}</svg>`;
+  const n=v.length-1;
+  $("w-r").className="res"+(ok?"":" bad");
+  $("w-r").innerHTML=`<b>${ok?`Settles at ${+v[n].toPrecision(12)} after ${n} step${n===1?"":"s"}`:"Returns null: "+(n<50?"the tangent is flat, so it has no crossing":"no root after 50 steps")}</b><ol class="it" start="0">${v.slice(0,k+1).map(x=>`<li>${+x.toPrecision(12)}</li>`).join("")}</ol>`;
+}
+$("w-f").onchange=$("w-x").oninput=$("w-s").oninput=newtonDraw;newtonDraw();
+</script>
+</body></html>
