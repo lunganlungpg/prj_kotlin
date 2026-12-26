@@ -121,6 +121,17 @@ class LessonsTest {
     @Test
     fun `the csv text in lesson 15 is the data file`() {
         assertEquals(File("data/plots.csv").readText().replace("\r\n", "\n").trim(), csv)
-        assertFailsWith<NumberFormatException> { read(listOf("header", "1,A,0,high")) }
+    }
+
+    @Test
+    fun `lesson 15 names the line of a mistake, also after blank lines`() {
+        fun message(vararg lines: String) = assertFailsWith<IllegalArgumentException> { read(lines.toList()) }.message
+        assertEquals("line 2 has 3 fields, not 4", message("header", "7,A,60"))
+        assertEquals("line 5 has 3 fields, not 4", message("header", "1,A,0,2.0", "", "  ", "7,A,60"))
+        assertEquals("line 3: high is not a number", message("header", "", "1,A,0,high"))
+        for (text in listOf("NaN", "Infinity", "n/a", "")) {
+            assertEquals("line 2: $text is not a number", message("header", "1,A,0,$text"))
+        }
+        assertEquals("line 2: much is not a number", message("header", "1,A,much,2.0"))
     }
 }

@@ -766,17 +766,22 @@ val csv = """
     6,B,120,3.5
 """.trimIndent()
 
+// A number to calculate with, or an error that says where to look. "NaN" is not one.
+fun decimal(text: String, number: Int): Double =
+    requireNotNull(text.toDoubleOrNull()?.takeIf { it.isFinite() }) { "line $number: $text is not a number" }
+
 fun parse(line: String, number: Int): Record {
     // Step 1: split the line and check its shape
     val fields = line.split(",")
     require(fields.size == 4) { "line $number has ${fields.size} fields, not 4" }
     // Step 2: only NA counts as missing; any other text is an error
-    val yieldTonnes = if (fields[3] == "NA") null else fields[3].toDouble()
-    return Record(fields[0].toInt(), fields[1], fields[2].toDouble(), yieldTonnes)
+    val yieldTonnes = if (fields[3] == "NA") null else decimal(fields[3], number)
+    return Record(fields[0].toInt(), fields[1], decimal(fields[2], number), yieldTonnes)
 }
 
+// Number the lines first and leave out blank ones after that, so that the numbers stay right.
 fun read(lines: List<String>): List<Record> =
-    lines.drop(1).filter { it.isNotBlank() }.mapIndexed { i, line -> parse(line, i + 2) }
+    lines.withIndex().drop(1).filter { (_, line) -> line.isNotBlank() }.map { (i, line) -> parse(line, i + 1) }
 
 fun main() {
     val records = read(csv.lines())
@@ -806,6 +811,8 @@ line 2 has 3 fields, not 4
 
 - A missing yield is `null`, so the compiler reminds you of it wherever you use a yield.
 - `parse` accepts `NA` as missing, but refuses other text. Reading `4,5` or `n/a` as missing without a word would hide mistakes.
+- The error names the line, as an editor counts it. That is why `read` numbers the lines before it leaves out the blank ones.
+- `toDouble()` turns the text `NaN` into a number that spoils every mean, so `decimal` refuses it.
 - On your own computer, read the file itself: `read(File("data/plots.csv").readLines())`, with `import java.io.File` at the top.
 
 This simple reader does not handle quotes or commas inside a field. For such files, use a library such as [Kotlin DataFrame](https://kotlin.github.io/dataframe/).
