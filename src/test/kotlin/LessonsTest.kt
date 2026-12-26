@@ -74,6 +74,15 @@ class LessonsTest {
     }
 
     @Test
+    fun `a root at zero is 0 and not minus 0`() {
+        assertEquals(TwoReal(-1.0, 0.0), solve(1.0, 1.0, 0.0))
+        assertEquals(TwoReal(0.0, 2.0), solve(-1.0, 2.0, 0.0))
+        assertEquals(TwoReal(0.0, 3.0), solve(1.0, -3.0, 0.0))
+        assertEquals(OneReal(0.0), solve(1.0, 0.0, 0.0))
+        assertEquals(ComplexPair(0.0, 1.0), solve(1.0, 0.0, 1.0))
+    }
+
+    @Test
     fun `derivative agrees with a central difference`() {
         val f = X * X * X + -2.0 * X + 2.0
         val slope = f.derivative()

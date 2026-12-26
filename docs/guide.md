@@ -376,15 +376,15 @@ fun solve(a: Double, b: Double, c: Double): Roots {
     require(a != 0.0) { "a must not be zero" }
     // Step 1: the discriminant decides the kind of answer
     val d = b * b - 4 * a * c
-    // Step 2: compute the roots of that kind
+    // Step 2: compute the roots of that kind; + 0.0 turns -0.0 into 0.0
     return when {
-        d < 0 -> ComplexPair(-b / (2 * a), sqrt(-d) / (2 * abs(a)))
-        d == 0.0 -> OneReal(-b / (2 * a))
+        d < 0 -> ComplexPair(-b / (2 * a) + 0.0, sqrt(-d) / (2 * abs(a)))
+        d == 0.0 -> OneReal(-b / (2 * a) + 0.0)
         else -> {
             // Adding numbers of the same sign avoids losing digits.
             val q = if (b >= 0) -(b + sqrt(d)) / 2 else -(b - sqrt(d)) / 2
             val first = q / a
-            val second = c / q
+            val second = c / q + 0.0
             TwoReal(minOf(first, second), maxOf(first, second))
         }
     }
@@ -419,6 +419,8 @@ complex roots, 1.0 +/- 2.0i
 - Inside `is TwoReal ->`, the compiler knows the type, so `roots.low` is allowed.
 
 The usual formula $`(-b \pm \sqrt{b^2-4ac})/2a`$ loses digits when $`b^2`$ is much larger than $`4ac`$, because it subtracts two nearly equal numbers. The program computes one root without a subtraction and finds the other from the product of the roots, $`x_1 x_2 = c/a`$.
+
+A `Double` has two zeros, `0.0` and `-0.0`. Without `+ 0.0`, the equation $`x^2 + x = 0`$ would print the root `-0.0`, and `TwoReal(-1.0, -0.0) == TwoReal(-1.0, 0.0)` is `false`, because a data class compares its values with `equals`.
 
 **Change.** Remove the line `is OneReal -> ...` from `explain`. What does the compiler say?
 

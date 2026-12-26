@@ -13,15 +13,15 @@ fun solve(a: Double, b: Double, c: Double): Roots {
     require(a != 0.0) { "a must not be zero" }
     // Step 1: the discriminant decides the kind of answer
     val d = b * b - 4 * a * c
-    // Step 2: compute the roots of that kind
+    // Step 2: compute the roots of that kind; + 0.0 turns -0.0 into 0.0
     return when {
-        d < 0 -> ComplexPair(-b / (2 * a), sqrt(-d) / (2 * abs(a)))
-        d == 0.0 -> OneReal(-b / (2 * a))
+        d < 0 -> ComplexPair(-b / (2 * a) + 0.0, sqrt(-d) / (2 * abs(a)))
+        d == 0.0 -> OneReal(-b / (2 * a) + 0.0)
         else -> {
             // Adding numbers of the same sign avoids losing digits.
             val q = if (b >= 0) -(b + sqrt(d)) / 2 else -(b - sqrt(d)) / 2
             val first = q / a
-            val second = c / q
+            val second = c / q + 0.0
             TwoReal(minOf(first, second), maxOf(first, second))
         }
     }
