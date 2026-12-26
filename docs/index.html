@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kotlin, step by step</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23545c6b'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M6.4 3C4.600 3 5.200 5 4.900 6.400C4.700 7.500 4 8 3 8C4 8 4.700 8.500 4.900 9.600C5.200 11 4.600 13 6.400 13 M9.600 3C11.400 3 10.800 5 11.100 6.400C11.300 7.500 12 8 13 8C12 8 11.300 8.500 11.100 9.600C10.800 11 11.400 13 9.600 13' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://lunganlungpg.github.io/prj_kotlin/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lunganlungpg.github.io/prj_kotlin/">
+<meta property="og:title" content="Kotlin, step by step">
+<meta property="og:description" content="Null safety, coroutines, lists and sequences: ideas that are easier to see than to read about.">
+<meta property="og:image" content="https://lunganlungpg.github.io/prj_kotlin/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kotlin, step by step, with a picture from the page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Null safety, coroutines, lists and sequences: ideas that are easier to see than to read about.">
 <style>
-:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--s1:#257de0;--s2:#d4551a;--s3:#00795f;--onfill:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--s1:#4b9cf2;--s2:#f07a3c;--s3:#10b896;--onfill:#111}}
+:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--s1:#257de0;--s2:#d4551a;--s3:#00795f;--onfill:#fff;--link:#1b6bc9}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--s1:#4b9cf2;--s2:#f07a3c;--s3:#10b896;--onfill:#111;--link:#4b9cf2}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
 main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .3em;padding-top:.6em;border-top:1px solid var(--line)}
-p{max-width:46em;margin:.5em 0 1em}a{color:var(--s1)}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
+p{max-width:46em;margin:.5em 0 1em}a{color:var(--link)}nav a{padding:4px 0}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
 pre{margin:0 0 12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow-x:auto;line-height:1.5;font-size:13px}
 .demo{font:14px/1.45 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
@@ -24,7 +36,7 @@ svg{display:block;width:100%;height:auto}svg text{font:12px system-ui,sans-serif
 .note{color:var(--muted);font-size:13px;margin:.8em 0 0;max-width:none}
 .res{border-left:3px solid var(--s3);padding:4px 12px;min-height:4.4em}.res.bad{border-color:var(--s2)}.res b{display:block}
 .row{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}.row i{font-style:normal;width:30px;height:30px;line-height:28px;text-align:center;border:1px solid var(--line);border-radius:3px;color:var(--muted);font-variant-numeric:tabular-nums}
-.row i.on{background:var(--s1);border-color:var(--s1);color:var(--onfill)}.row i.keep{background:var(--s2);border-color:var(--s2);color:var(--onfill)}
+.row i.on{background:var(--link);border-color:var(--link);color:var(--onfill)}.row i.keep{background:var(--s2);border-color:var(--s2);color:var(--onfill)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}.two h3{font-size:15px;margin:0 0 6px}
 .lab{color:var(--muted);font-size:13px}
 ol.it{margin:0;padding-left:1.6em;font-variant-numeric:tabular-nums}
